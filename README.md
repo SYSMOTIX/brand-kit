@@ -30,7 +30,7 @@ comportement d'accessibilité, attributs de lien, et quand retirer le descripteu
 Aucune dépendance, aucun build, aucune requête réseau — le monogramme est inline.
 
 ```
-◯S  Conçu par SYSMOTIX  |  Systèmes sur mesure pour PME
+◯S  Conçu par SYSMOTIX  |  Sites web · IA · Systèmes sur mesure pour PME
 ```
 
 ## Contenu

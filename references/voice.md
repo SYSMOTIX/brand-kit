@@ -45,14 +45,30 @@ commercial de SYSMOTIX.
 
 ## Le descripteur de la signature
 
-`Systèmes sur mesure pour PME` a été retenu le 20 août 2026 contre une
-énumération de stack du genre « sites web, automatisation et IA ».
+```
+Sites web · IA · Systèmes sur mesure pour PME
+```
 
-**Pourquoi.** Le marché de l'automatisation IA est saturé de fournisseurs qui
-écrivent tous la même chose. Une liste de technologies est la position la plus
-faible disponible, et elle vieillit mal. « Sur mesure » est le différenciateur
-réel de SYSMOTIX face à un GoHighLevel configuré, et « PME » nomme le public.
+Retenu le 20 août 2026. Il nomme les trois métiers de SYSMOTIX et son public en
+44 caractères, ce qui tient sur une ligne à 1280 px comme à 390 px.
 
-**Et pas pour le SEO.** Google dévalue naturellement les liens de pied de page,
+**Pourquoi des points médians.** Ils transforment la ligne en bandeau de
+compétences qu'on balaie du regard, au lieu d'une phrase qu'on lit. Dans un pied
+de page, personne ne lit — on balaie.
+
+**Les points médians sont visuels seulement.** Le nom accessible du lien les
+remplace par des virgules : un lecteur d'écran annoncerait sinon « point médian »
+trois fois. Ne jamais copier le texte visible tel quel dans un `aria-label`.
+
+**« Sur mesure » ne saute jamais.** C'est le différenciateur réel de SYSMOTIX face
+à un GoHighLevel configuré. Quand la place manque, sacrifier « pour PME » avant
+« sur mesure ».
+
+**Ce n'est pas du SEO.** Google dévalue naturellement les liens de pied de page,
 avec ou sans `nofollow`. Bourrer le descripteur de mots-clés ne rapporte rien : il
-doit servir un lecteur humain.
+sert un lecteur humain, et lui seul.
+
+**Le risque assumé.** Une énumération de services se rapproche d'une plaquette
+commerciale posée sur le site d'un client. C'est un arbitrage tranché par Juan en
+faveur de la clarté sur ce que fait SYSMOTIX. Si un client s'en formalise,
+retirer le descripteur : la signature tient très bien sans lui.

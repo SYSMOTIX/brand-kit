@@ -27,6 +27,9 @@ export type SysmotixSignatureProps = Readonly<{
   className?: string;
   /** Retiré dès qu'il pourrait se lire comme une publicité. */
   descriptor?: string | null;
+  /** Version annoncée du descripteur. Par défaut les points médians
+   *  deviennent des virgules, sinon un lecteur d'écran les épelle. */
+  descriptorSpoken?: string;
   /** Hauteur du monogramme en px. Au-delà de 20, le dessin fidèle est utilisé. */
   markSize?: number;
   /** Texte avant le nom. `null` pour n'afficher que le nom. */
@@ -37,7 +40,8 @@ export type SysmotixSignatureProps = Readonly<{
 export function SysmotixSignature({
   brand = false,
   className,
-  descriptor = 'Systèmes sur mesure pour PME',
+  descriptor = 'Sites web · IA · Systèmes sur mesure pour PME',
+  descriptorSpoken,
   markSize = 15,
   prefix = 'Conçu par',
   url = 'https://sysmotix.com/',
@@ -46,10 +50,14 @@ export function SysmotixSignature({
 
   /* Le nom accessible est construit ici et posé en `aria-label` : le monogramme
      et le texte visible sont masqués, donc rien n'est annoncé en double. */
-  const spoken = [prefix, 'SYSMOTIX'].filter(Boolean).join(' ');
-  const accessibleName = descriptor
-    ? spoken + ', ' + descriptor.charAt(0).toLowerCase() + descriptor.slice(1)
-    : spoken;
+  const attribution = [prefix, 'SYSMOTIX'].filter(Boolean).join(' ');
+  const spoken =
+    descriptorSpoken ??
+    (descriptor
+      ? descriptor.replace(/\s*·\s*/g, ', ').charAt(0).toLowerCase() +
+        descriptor.replace(/\s*·\s*/g, ', ').slice(1)
+      : '');
+  const accessibleName = spoken ? attribution + ', ' + spoken : attribution;
 
   return (
     <a

@@ -109,6 +109,9 @@
 .sysmotix-signature__descriptor {
   font-size: 12px;
   opacity: var(--sig-dim-opacity);
+  /* Un descripteur plus long qu'une ligne se répartit sur deux lignes égales
+     plutôt que de laisser un mot orphelin en dessous. */
+  text-wrap: balance;
 }
 
 /* Sous ~420 px le séparateur se retrouverait au milieu du texte replié : on le

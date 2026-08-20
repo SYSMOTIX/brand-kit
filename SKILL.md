@@ -16,7 +16,7 @@ Le crédit que porte chaque site livré par SYSMOTIX. Une pastille : monogramme,
 attribution, descripteur optionnel.
 
 ```
-◯S  Conçu par SYSMOTIX  |  Systèmes sur mesure pour PME
+◯S  Conçu par SYSMOTIX  |  Sites web · IA · Systèmes sur mesure pour PME
 ```
 
 **Pour l'appliquer :** copier `signature/signature.css` dans la feuille de styles
@@ -58,10 +58,16 @@ Elles ne se devinent pas en lisant le CSS. Ne pas les contourner sans raison.
 6. **Français par défaut au Québec.** « Conçu par SYSMOTIX ». L'anglais seulement
    si le site hôte est anglophone.
 
-7. **Le descripteur est optionnel, et il est le premier à sauter.** « Systèmes
-   sur mesure pour PME » identifie le fournisseur. Dès qu'il peut se lire comme
-   une publicité sur le site du client, le retirer : la signature sans
-   descripteur reste élégante et ne pose aucune question.
+7. **Le descripteur est optionnel, et il est le premier à sauter.** « Sites
+   web · IA · Systèmes sur mesure pour PME » nomme les trois métiers et le
+   public. Dès qu'il peut se lire comme une publicité sur le site du client, le
+   retirer : la signature sans descripteur reste élégante et ne pose aucune
+   question.
+
+   Les points médians sont **visuels seulement**. Le nom accessible les remplace
+   par des virgules, sinon un lecteur d'écran annonce « point médian » trois
+   fois. Le composant React s'en charge ; en HTML brut, c'est déjà écrit dans
+   l'`aria-label` du snippet.
 
 ### Avant d'expédier chez un client
 
