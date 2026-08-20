@@ -1,0 +1,24 @@
+/* Palette SYSMOTIX — brand board v1.0.
+ *
+ * À importer dans un projet SYSMOTIX (sysmotix.com, le CRM, les outils internes).
+ * NE PAS importer dans un site client : la signature de pied de page hérite de
+ * currentColor et n'a besoin d'aucun de ces tokens. Voir SKILL.md, règle 5.
+ */
+
+:root {
+  /* Fonds, du plus profond au plus clair. */
+  --sysmotix-near-black-navy: #01040b;
+  --sysmotix-midnight-slate: #061426;
+  --sysmotix-deep-slate-blue: #0a1d37;
+
+  /* Accents. Un seul par composition. */
+  --sysmotix-electric-teal: #00c4b4;
+  --sysmotix-ice-cyan: #00d8ff;
+
+  /* Encre claire. */
+  --sysmotix-ice-white: #f4faff;
+
+  /* Variante assombrie de l'ice cyan, pour du texte sur fond clair.
+     Le cyan brut ne passe pas 4,5:1 sur blanc : 3,0:1 seulement. */
+  --sysmotix-cyan-on-light: #00768c;
+}

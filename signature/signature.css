@@ -1,0 +1,152 @@
+/* Signature SYSMOTIX — feuille autonome, aucune dépendance.
+ *
+ * Par défaut la signature est MONOCHROME : elle hérite de la couleur du texte
+ * qui l'entoure et se dépose dans n'importe quelle palette client sans audit.
+ * Le cyan SYSMOTIX est une option explicite, jamais le défaut sur un site
+ * client. Voir SKILL.md, règle 5.
+ *
+ * Tous les réglages passent par les tokens --sig-* ci-dessous : on les surcharge
+ * sur .sysmotix-signature, jamais sur :root.
+ */
+
+.sysmotix-signature {
+  /* Neutres : hérités du site hôte. */
+  --sig-ink: currentColor;
+  --sig-dim: currentColor;
+  --sig-dim-opacity: 0.72;
+
+  /* Accent : par défaut identique à l'encre, donc monochrome.
+     Pour activer la marque, surcharger --sig-accent avec #00d8f8. */
+  --sig-accent: var(--sig-ink);
+
+  --sig-hair: rgb(128 128 128 / 26%);
+  --sig-fill: rgb(128 128 128 / 8%);
+  --sig-mark-size: 15px;
+  --sig-badge-size: 28px;
+  --sig-gap: 11px;
+  --sig-duration: 160ms;
+  --sig-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sig-gap);
+  padding: 7px 17px 7px 7px;
+  border: 1px solid var(--sig-hair);
+  border-radius: 999px;
+  background: var(--sig-fill);
+  color: var(--sig-ink);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration-line: none;
+  transition:
+    border-color var(--sig-duration) var(--sig-ease),
+    background var(--sig-duration) var(--sig-ease);
+}
+
+.sysmotix-signature:hover,
+.sysmotix-signature:focus-visible {
+  border-color: var(--sig-accent);
+  background: rgb(128 128 128 / 14%);
+}
+
+.sysmotix-signature__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--sig-badge-size);
+  height: var(--sig-badge-size);
+  border-radius: 999px;
+  color: var(--sig-accent);
+}
+
+/* Halo de marque : ne s'affiche que si l'accent a été activé.
+   Ajouter la classe --brand pour l'obtenir. */
+.sysmotix-signature--brand {
+  --sig-accent: #00d8f8;
+}
+
+.sysmotix-signature--brand .sysmotix-signature__badge {
+  background: rgb(0 216 248 / 9%);
+  box-shadow:
+    0 0 0 1px rgb(0 216 248 / 15%),
+    0 0 15px -3px rgb(0 216 248 / 45%);
+}
+
+/* `width: auto` + `height` fixe : le viewBox donne le rapport, donc aucune
+   dimension codée en dur et aucun décalage de mise en page. */
+.sysmotix-signature__mark {
+  width: auto;
+  height: var(--sig-mark-size);
+  display: block;
+}
+
+.sysmotix-signature__text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sig-gap);
+  align-items: center;
+  justify-content: center;
+}
+
+.sysmotix-signature__label {
+  font-weight: 500;
+}
+
+.sysmotix-signature__name {
+  color: var(--sig-accent);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+}
+
+.sysmotix-signature__rule {
+  flex: none;
+  width: 1px;
+  height: 13px;
+  background: var(--sig-hair);
+}
+
+.sysmotix-signature__descriptor {
+  font-size: 12px;
+  opacity: var(--sig-dim-opacity);
+}
+
+/* Sous ~420 px le séparateur se retrouverait au milieu du texte replié : on le
+   retire et le descripteur passe sous l'attribution. */
+@media (width <= 26.25rem) {
+  .sysmotix-signature__text {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .sysmotix-signature__rule {
+    display: none;
+  }
+}
+
+/* Contraste forcé : les couleurs de marque et les halos décoratifs cèdent la
+   place aux couleurs système, sinon un hex brut resterait sur un fond Canvas. */
+@media (forced-colors: active) {
+  .sysmotix-signature {
+    --sig-accent: LinkText;
+
+    border-color: LinkText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .sysmotix-signature--brand .sysmotix-signature__badge {
+    background: Canvas;
+    box-shadow: 0 0 0 1px LinkText;
+  }
+
+  .sysmotix-signature__rule {
+    background: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sysmotix-signature {
+    transition: none;
+  }
+}
